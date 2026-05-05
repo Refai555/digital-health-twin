@@ -1,0 +1,19 @@
+[build]
+  base = "mobile"
+  publish = "build/web"
+  command = """
+    if [ ! -d "$HOME/flutter" ]; then git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$HOME/flutter"; fi
+    export PATH="$HOME/flutter/bin:$PATH"
+    flutter config --enable-web
+    flutter create --platforms=web --no-pub .
+    flutter pub get
+    flutter build web --release --dart-define=API_BASE_URL=$API_BASE_URL
+  """
+
+[build.environment]
+  API_BASE_URL = "https://REPLACE_WITH_RENDER_API_URL"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

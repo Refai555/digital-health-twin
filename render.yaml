@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: digital-health-twin-api
+    env: docker
+    plan: free
+    dockerfilePath: backend/DigitalHealthTwin.Api/Dockerfile
+    dockerContext: backend/DigitalHealthTwin.Api
+    healthCheckPath: /
